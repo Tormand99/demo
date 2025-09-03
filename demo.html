@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你好，世界</title>
+  <style>
+    :root { --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --accent: #22d3ee; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+      background: linear-gradient(120deg, #0f172a, #1e293b);
+      color: var(--fg);
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      width: min(720px, 90%);
+      background: rgba(255, 255, 255, .04);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); }
+    p { margin: 0 0 16px; line-height: 1.7; color: var(--muted); }
+    button {
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--accent);
+      color: #0b1020;
+      transition: .2s transform ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    footer { margin-top: 20px; font-size: 12px; color: #9aa4b2; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>你好，世界 👋</h1>
+    <p>这是一个极简的 HTML 页面。你可以随意修改标题、文字和样式。</p>
+    <button id="helloBtn" type="button">点我试试</button>
+    <footer id="note"></footer>
+  </main>
+  <script>
+    const btn = document.getElementById('helloBtn');
+    const note = document.getElementById('note');
+    function timeGreeting(){
+      const h = new Date().getHours();
+      if (h < 11) return "早上好";
+      if (h < 14) return "中午好";
+      if (h < 18) return "下午好";
+      return "晚上好";
+    }
+    btn.addEventListener('click', () => {
+      note.textContent = timeGreeting() + "！今天也要元气满满～";
+    });
+  </script>
+</body>
+</html>
